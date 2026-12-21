@@ -1,7 +1,7 @@
 {
   "id": "keyboard-plates",
   "name": "Keyboard Plates",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.68.0",
   "description": "Switch plates for custom mechanical keyboards from a simple layout text (MX-style or Choc-style, stabilizer cut-outs), macro pads with plate and case, and switch testers. For 3D printing, laser or CNC cutting.",
   "capabilities": [
@@ -48,7 +48,8 @@
               "default": "1,1,1,1,1,1|1.5,1,1,1,1.5|2,1,1,2",
               "maxLength": 4000,
               "description": "Rows separated by | or new lines, keys by commas. Each number is a key width in units (1, 1.25, 2.25 …); a negative number is a gap (-0.5). Start a row with 0.25: to shift it right. Up to 150 keys.",
-              "x-solidcraft-section": "Layout & switches"
+              "x-solidcraft-section": "Layout & switches",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-keyboard-plates#readme"
             },
             "switch": {
               "type": "string",
@@ -102,7 +103,8 @@
               "maximum": 6,
               "description": "0 uses 1.5 mm for MX-style and 1.2 mm for Choc-style, the thickness the switches clip into.",
               "x-solidcraft-section": "Plate dimensions",
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-keyboard-plates#readme"
             },
             "margin": {
               "type": "number",
