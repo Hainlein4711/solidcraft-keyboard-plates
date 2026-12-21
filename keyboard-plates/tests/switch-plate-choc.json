@@ -1,0 +1,28 @@
+{
+  "entry": "switch-plate",
+  "params": {
+    "layout": "1,1,1,1|1,1,1,1|2,1,1",
+    "switch": "choc"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "key_count": 11,
+        "stabilizer_count": 0,
+        "plate_size_mm": [
+          82,
+          61
+        ],
+        "plate_thickness_mm": 1.2,
+        "pitch_mm": [
+          18,
+          17
+        ],
+        "cutout_mm": 13.8
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

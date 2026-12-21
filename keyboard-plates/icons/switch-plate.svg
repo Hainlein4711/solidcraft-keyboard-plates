@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Switch Plate</title>
+  <path d="M8 18 L56 18 L56 46 L8 46 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 24 L22 24 L22 32 L14 32 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 24 L36 24 L36 32 L28 32 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M42 24 L50 24 L50 32 L42 32 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M16 36 L48 36 L48 42 L16 42 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

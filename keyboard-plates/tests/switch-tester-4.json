@@ -1,0 +1,22 @@
+{
+  "entry": "switch-tester",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "count": 4,
+        "size_mm": [
+          96.2,
+          27.05,
+          14
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 8137.315
+      }
+    }
+  }
+}

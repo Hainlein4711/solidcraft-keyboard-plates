@@ -1,0 +1,10 @@
+{
+  "entry": "macro-pad",
+  "params": {
+    "cavity_depth": 6
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "pins clear the floor"
+  }
+}

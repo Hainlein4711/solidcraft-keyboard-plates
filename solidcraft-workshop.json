@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "keyboard-plates",
+  "name": "Keyboard Plates",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.68.0",
+  "summary": "Custom keyboard switch plates from one layout line (MX-style or Choc-style, stabilizer cut-outs), macro pads with plate and case, and switch testers.",
+  "description": "README.md",
+  "category": "hobby",
+  "tags": [
+    "keyboard",
+    "mechanical-keyboard",
+    "switch-plate",
+    "macro-pad",
+    "keyboard-case",
+    "stabilizer",
+    "laser-cutting",
+    "cnc",
+    "3d-printing",
+    "diy"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "keyboard-plates-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/switch-plate-60-percent.png",
+      "role": "image"
+    },
+    {
+      "path": "images/switch-plate-space-row.png",
+      "role": "image"
+    },
+    {
+      "path": "images/macro-pad.png",
+      "role": "image"
+    },
+    {
+      "path": "images/macro-pad-assembled.png",
+      "role": "image"
+    },
+    {
+      "path": "images/switch-tester.png",
+      "role": "image"
+    }
+  ]
+}

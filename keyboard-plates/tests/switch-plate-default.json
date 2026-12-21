@@ -1,0 +1,19 @@
+{
+  "entry": "switch-plate",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "key_count": 15,
+        "stabilizer_count": 2,
+        "plate_size_mm": [
+          124.3,
+          67.15
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

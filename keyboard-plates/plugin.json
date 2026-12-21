@@ -1,0 +1,433 @@
+{
+  "id": "keyboard-plates",
+  "name": "Keyboard Plates",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Switch plates for custom mechanical keyboards from a simple layout text (MX-style or Choc-style, stabilizer cut-outs), macro pads with plate and case, and switch testers. For 3D printing, laser or CNC cutting.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "keyboard-plates.wasm",
+    "commands": [
+      "inspect.measure",
+      "sketch.create",
+      "sketch.line",
+      "sketch.rectangle.rounded",
+      "sketch.rectangle.two_point",
+      "sketch.circle.center",
+      "sketch.finish",
+      "solid.extrude",
+      "solid.box",
+      "solid.cylinder",
+      "view.fit"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Keyboard Plates",
+        "entries": [
+          "switch-plate",
+          "macro-pad",
+          "switch-tester"
+        ],
+        "icon": "icons/keyboard-plates.svg"
+      }
+    ],
+    "entries": [
+      {
+        "name": "switch-plate",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Keyboard Switch Plate",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "layout": {
+              "type": "string",
+              "title": "Layout (key widths in units)",
+              "default": "1,1,1,1,1,1|1.5,1,1,1,1.5|2,1,1,2",
+              "maxLength": 4000,
+              "description": "Rows separated by | or new lines, keys by commas. Each number is a key width in units (1, 1.25, 2.25 …); a negative number is a gap (-0.5). Start a row with 0.25: to shift it right. Up to 150 keys.",
+              "x-solidcraft-section": "Layout & switches"
+            },
+            "switch": {
+              "type": "string",
+              "title": "Switch type",
+              "default": "mx",
+              "oneOf": [
+                {
+                  "const": "mx",
+                  "title": "MX-style (14 mm cut-out, 19.05 mm pitch)"
+                },
+                {
+                  "const": "choc",
+                  "title": "Choc-style low profile (13.8 mm cut-out, 18 × 17 mm pitch)"
+                }
+              ]
+            },
+            "cutout_style": {
+              "type": "string",
+              "title": "Cut-out style",
+              "default": "plain",
+              "oneOf": [
+                {
+                  "const": "plain",
+                  "title": "Plain square"
+                },
+                {
+                  "const": "notched",
+                  "title": "Notched: open MX-style switches in the plate"
+                }
+              ]
+            },
+            "cutout_adjust": {
+              "type": "number",
+              "title": "Cut-out fit adjustment",
+              "default": 0,
+              "minimum": -0.3,
+              "maximum": 0.5,
+              "description": "Added to each cut-out's width and height. Printed holes often come out small: try +0.1 to +0.2.",
+              "unit": "mm"
+            },
+            "stabilizers": {
+              "type": "boolean",
+              "title": "Stabilizer cut-outs for keys 2u and wider",
+              "default": true
+            },
+            "plate_thickness": {
+              "type": "number",
+              "title": "Plate thickness (0 = switch default)",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 6,
+              "description": "0 uses 1.5 mm for MX-style and 1.2 mm for Choc-style, the thickness the switches clip into.",
+              "x-solidcraft-section": "Plate dimensions",
+              "unit": "mm"
+            },
+            "margin": {
+              "type": "number",
+              "title": "Margin around the keys",
+              "default": 5,
+              "minimum": 0,
+              "maximum": 40,
+              "unit": "mm"
+            },
+            "corner_radius": {
+              "type": "number",
+              "title": "Corner radius",
+              "default": 2,
+              "minimum": 0,
+              "maximum": 30,
+              "unit": "mm"
+            },
+            "mount_holes": {
+              "type": "string",
+              "title": "Mounting holes",
+              "default": "4",
+              "oneOf": [
+                {
+                  "const": "none",
+                  "title": "None"
+                },
+                {
+                  "const": "4",
+                  "title": "4 (corners)"
+                },
+                {
+                  "const": "6",
+                  "title": "6 (corners and middle of top and bottom edge)"
+                },
+                {
+                  "const": "8",
+                  "title": "8 (corners and thirds of top and bottom edge)"
+                }
+              ],
+              "x-solidcraft-section": "Mounting holes"
+            },
+            "mount_hole_diameter": {
+              "type": "number",
+              "title": "Mounting hole diameter",
+              "default": 2.4,
+              "minimum": 1,
+              "maximum": 6,
+              "x-solidcraft-visible-when": {
+                "field": "mount_holes",
+                "in": [
+                  "4",
+                  "6",
+                  "8"
+                ]
+              },
+              "unit": "mm"
+            },
+            "mount_hole_inset": {
+              "type": "number",
+              "title": "Mounting hole inset from the edge",
+              "default": 3,
+              "minimum": 1,
+              "maximum": 30,
+              "x-solidcraft-visible-when": {
+                "field": "mount_holes",
+                "in": [
+                  "4",
+                  "6",
+                  "8"
+                ]
+              },
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Switch Plate",
+          "x-solidcraft-icon": "icons/switch-plate.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "macro-pad",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Macro Pad (Plate + Case)",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "grid": {
+              "type": "string",
+              "title": "Key grid",
+              "default": "4x4",
+              "oneOf": [
+                {
+                  "const": "3x3",
+                  "title": "3 × 3 keys"
+                },
+                {
+                  "const": "4x4",
+                  "title": "4 × 4 keys"
+                },
+                {
+                  "const": "4x5",
+                  "title": "4 × 5 keys (4 across, 5 rows)"
+                },
+                {
+                  "const": "5x5",
+                  "title": "5 × 5 keys"
+                },
+                {
+                  "const": "2x4",
+                  "title": "2 × 4 keys (2 rows of 4)"
+                }
+              ],
+              "x-solidcraft-section": "Keys & switches"
+            },
+            "switch": {
+              "type": "string",
+              "title": "Switch type",
+              "default": "mx",
+              "oneOf": [
+                {
+                  "const": "mx",
+                  "title": "MX-style (14 mm cut-out, 19.05 mm pitch)"
+                },
+                {
+                  "const": "choc",
+                  "title": "Choc-style low profile (13.8 mm cut-out, 18 × 17 mm pitch)"
+                }
+              ]
+            },
+            "cutout_style": {
+              "type": "string",
+              "title": "Cut-out style",
+              "default": "plain",
+              "oneOf": [
+                {
+                  "const": "plain",
+                  "title": "Plain square"
+                },
+                {
+                  "const": "notched",
+                  "title": "Notched: open MX-style switches in the plate"
+                }
+              ]
+            },
+            "cutout_adjust": {
+              "type": "number",
+              "title": "Cut-out fit adjustment",
+              "default": 0,
+              "minimum": -0.3,
+              "maximum": 0.5,
+              "description": "Added to each cut-out's width and height. Printed holes often come out small: try +0.1 to +0.2.",
+              "unit": "mm"
+            },
+            "usb": {
+              "type": "string",
+              "title": "USB-C opening in the back wall",
+              "default": "center",
+              "oneOf": [
+                {
+                  "const": "center",
+                  "title": "Center"
+                },
+                {
+                  "const": "left",
+                  "title": "Left"
+                },
+                {
+                  "const": "right",
+                  "title": "Right"
+                },
+                {
+                  "const": "none",
+                  "title": "None"
+                }
+              ],
+              "x-solidcraft-section": "Case & hardware"
+            },
+            "screw": {
+              "type": "string",
+              "title": "Plate screws",
+              "default": "m2",
+              "oneOf": [
+                {
+                  "const": "m2",
+                  "title": "M2 (2.4 mm holes, 1.7 mm pilot)"
+                },
+                {
+                  "const": "m3",
+                  "title": "M3 (3.4 mm holes, 2.5 mm pilot)"
+                }
+              ]
+            },
+            "cavity_depth": {
+              "type": "number",
+              "title": "Room under the plate",
+              "default": 12,
+              "minimum": 4,
+              "maximum": 40,
+              "description": "Space for switch pins, wiring and a controller board. MX-style needs 8.5 mm, Choc-style 5.5 mm; the USB-C opening needs 8.5 mm.",
+              "unit": "mm"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.4,
+              "minimum": 1.2,
+              "maximum": 6,
+              "unit": "mm"
+            },
+            "floor": {
+              "type": "number",
+              "title": "Floor thickness",
+              "default": 2,
+              "minimum": 1.2,
+              "maximum": 6,
+              "unit": "mm"
+            },
+            "margin": {
+              "type": "number",
+              "title": "Plate margin around the keys",
+              "default": 5,
+              "minimum": 4,
+              "maximum": 20,
+              "unit": "mm"
+            },
+            "corner_radius": {
+              "type": "number",
+              "title": "Plate corner radius",
+              "default": 2,
+              "minimum": 0,
+              "maximum": 10,
+              "unit": "mm"
+            },
+            "arrangement": {
+              "type": "string",
+              "title": "Arrangement",
+              "default": "side-by-side",
+              "oneOf": [
+                {
+                  "const": "side-by-side",
+                  "title": "Side by side, ready to print"
+                },
+                {
+                  "const": "assembled",
+                  "title": "Assembled (plate in the case)"
+                }
+              ],
+              "x-solidcraft-section": "Output"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Macro Pad",
+          "x-solidcraft-icon": "icons/macro-pad.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "switch-tester",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Switch Tester",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "title": "Number of switches",
+              "default": 4,
+              "minimum": 1,
+              "maximum": 8,
+              "x-solidcraft-section": "Switches & stand"
+            },
+            "switch": {
+              "type": "string",
+              "title": "Switch type",
+              "default": "mx",
+              "oneOf": [
+                {
+                  "const": "mx",
+                  "title": "MX-style (14 mm cut-out, 19.05 mm pitch)"
+                },
+                {
+                  "const": "choc",
+                  "title": "Choc-style low profile (13.8 mm cut-out, 18 × 17 mm pitch)"
+                }
+              ]
+            },
+            "cutout_style": {
+              "type": "string",
+              "title": "Cut-out style",
+              "default": "plain",
+              "oneOf": [
+                {
+                  "const": "plain",
+                  "title": "Plain square"
+                },
+                {
+                  "const": "notched",
+                  "title": "Notched: open MX-style switches in the plate"
+                }
+              ]
+            },
+            "cutout_adjust": {
+              "type": "number",
+              "title": "Cut-out fit adjustment",
+              "default": 0,
+              "minimum": -0.3,
+              "maximum": 0.5,
+              "description": "Added to each cut-out's width and height. Printed holes often come out small: try +0.1 to +0.2.",
+              "unit": "mm"
+            },
+            "stand_height": {
+              "type": "number",
+              "title": "Stand height (0 = auto)",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 40,
+              "description": "Height of the plate's top above the table. 0 picks 14 mm for MX-style and 10 mm for Choc-style.",
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Switch Tester",
+          "x-solidcraft-icon": "icons/switch-tester.svg"
+        }
+      }
+    ]
+  }
+}

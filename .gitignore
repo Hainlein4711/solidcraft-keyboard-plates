@@ -1,0 +1,4 @@
+crate/target/
+keyboard-plates/keyboard-plates.wasm
+keyboard-plates.zip
+out/

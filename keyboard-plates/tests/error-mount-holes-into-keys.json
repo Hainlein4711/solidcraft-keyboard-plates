@@ -1,0 +1,12 @@
+{
+  "entry": "switch-plate",
+  "params": {
+    "margin": 1,
+    "mount_hole_diameter": 5,
+    "mount_hole_inset": 3
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "breaks through the plate edge"
+  }
+}

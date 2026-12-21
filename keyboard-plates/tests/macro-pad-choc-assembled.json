@@ -1,0 +1,26 @@
+{
+  "entry": "macro-pad",
+  "params": {
+    "grid": "2x4",
+    "switch": "choc",
+    "usb": "left",
+    "arrangement": "assembled",
+    "screw": "m3",
+    "cavity_depth": 9
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "key_count": 8,
+        "plate_size_mm": [
+          82,
+          44
+        ],
+        "arrangement": "assembled"
+      }
+    },
+    "model": {
+      "body_count": 2
+    }
+  }
+}

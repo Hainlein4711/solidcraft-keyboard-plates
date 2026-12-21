@@ -1,0 +1,24 @@
+{
+  "entry": "switch-tester",
+  "params": {
+    "count": 8,
+    "switch": "choc",
+    "cutout_adjust": 0.1
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "count": 8,
+        "size_mm": [
+          164,
+          25,
+          10
+        ],
+        "cutout_mm": 13.9
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

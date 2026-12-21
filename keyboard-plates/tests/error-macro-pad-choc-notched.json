@@ -1,0 +1,11 @@
+{
+  "entry": "macro-pad",
+  "params": {
+    "switch": "choc",
+    "cutout_style": "notched"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "notched cut-outs are for MX-style"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "entry": "switch-plate",
+  "params": {
+    "layout": "1,NaN"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "is not a number of key units"
+  }
+}
