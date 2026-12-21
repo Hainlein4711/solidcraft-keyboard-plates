@@ -88,6 +88,12 @@ The plate floats on two 8 mm feet; **Stand height (mm, 0 = auto)** is the height
 
 `build.sh` runs the unit tests, builds the WebAssembly component, checks the package and runs every case in `keyboard-plates/tests` with `solidcraft-cli plugin test --require-cases`.
 
+## Works well with
+
+- **[Enclosures](https://workshop.solidcraft.io/plugin/hainlein/enclosures)** — Build custom split-box or hinged travel cases around your keyboard or macro pad.
+- **[FDM Mounts & Hardware](https://workshop.solidcraft.io/plugin/hainlein/fdm-mounts)** — Add USB-C panel cutouts and PCB snap clips for controller boards.
+- **[FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit)** — Calibrate switch cutout fit with tolerance tests and add heat-set inserts for case screws.
+
 ## Feedback
 
 Found a bug, or missing a switch type or stabilizer size? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/keyboard-plates) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-keyboard-plates/issues). Every comment is read and answered.
