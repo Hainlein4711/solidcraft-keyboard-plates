@@ -70,6 +70,10 @@ The plate sits inside the case walls with 0.5 mm of clearance on each side and r
 
 The plate floats on two 8 mm feet; **Stand height (mm, 0 = auto)** is the height of the plate's top (14 mm for MX-style, 10 mm for Choc-style), and must leave the switch pins clear of the table.
 
+## In SolidCraft
+
+![Keyboard Plates in SolidCraft](images/in-app.png)
+
 ## Previews
 
 | 60% plate with stabilizers (`switch-plate`) | Staggered rows with a 6.25u space bar, notched cut-outs (`switch-plate`) |
