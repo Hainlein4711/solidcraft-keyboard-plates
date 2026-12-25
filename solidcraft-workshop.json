@@ -3,7 +3,7 @@
   "id": "keyboard-plates",
   "name": "Keyboard Plates",
   "kind": "plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Custom keyboard switch plates from one layout line (MX-style or Choc-style, stabilizer cut-outs), macro pads with plate and case, and switch testers.",
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "keyboard-plates-0.1.1.zip",
+      "asset": "keyboard-plates-0.1.2.zip",
       "role": "package"
     },
     {
@@ -50,6 +50,7 @@
     {
       "path": "images/switch-tester.png",
       "role": "image"
-    }
+    },
+    { "path": "images/in-app.png", "role": "image" }
   ]
 }
