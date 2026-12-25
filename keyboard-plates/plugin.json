@@ -1,7 +1,7 @@
 {
   "id": "keyboard-plates",
   "name": "Keyboard Plates",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "min_host_version": "0.68.0",
   "description": "Switch plates for custom mechanical keyboards from a simple layout text (MX-style or Choc-style, stabilizer cut-outs), macro pads with plate and case, and switch testers. For 3D printing, laser or CNC cutting.",
   "capabilities": [
