@@ -1,6 +1,7 @@
 #![cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
 
 mod common;
+mod host;
 mod layout;
 mod macro_pad;
 mod plate;
@@ -12,12 +13,12 @@ mod switch_tester;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
-    use craft::plugin::commands;
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
 
     use crate::common::{self, PlanError, Step};
+    use crate::host::commands;
     use crate::macro_pad;
     use crate::switch_plate;
     use crate::switch_tester;
@@ -26,19 +27,24 @@ mod component {
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
-            let params: Value =
-                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            let result = match entry.as_str() {
-                "switch-plate" => run_switch_plate(&params),
-                "macro-pad" => run_macro_pad(&params),
-                "switch-tester" => run_switch_tester(&params),
-                other => Err(invalid("entry", format!("unknown entry: {other}"))),
-            };
-            if result.is_ok() {
-                let _ = commands::run("view.fit", "{}");
-            }
-            result
+            commands::start();
+            run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
         }
+    }
+
+    fn run_entry(entry: &str, params: &str) -> Result<String, PluginError> {
+        let params: Value =
+            serde_json::from_str(params).map_err(|e| invalid("params", e.to_string()))?;
+        let result = match entry {
+            "switch-plate" => run_switch_plate(&params),
+            "macro-pad" => run_macro_pad(&params),
+            "switch-tester" => run_switch_tester(&params),
+            other => Err(invalid("entry", format!("unknown entry: {other}"))),
+        };
+        if result.is_ok() {
+            let _ = commands::run("view.fit", "{}");
+        }
+        result
     }
 
     fn origin() -> Result<f64, PluginError> {
