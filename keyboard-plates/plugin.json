@@ -1,7 +1,7 @@
 {
   "id": "keyboard-plates",
   "name": "Keyboard Plates",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "min_host_version": "0.68.0",
   "description": "Switch plates for custom mechanical keyboards from a simple layout text (MX-style or Choc-style, stabilizer cut-outs), macro pads with plate and case, and switch testers. For 3D printing, laser or CNC cutting.",
   "capabilities": [
@@ -22,6 +22,11 @@
       "solid.cylinder",
       "view.fit"
     ],
+    "limits": {
+      "fuel": 1000000000,
+      "memory_mib": 64,
+      "deadline_ms": 5000
+    },
     "ribbon_groups": [
       {
         "label": "Keyboard Plates",
@@ -431,5 +436,8 @@
         }
       }
     ]
+  },
+  "updates": {
+    "github": "Hainlein4711/solidcraft-keyboard-plates"
   }
 }
