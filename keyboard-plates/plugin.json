@@ -1,7 +1,7 @@
 {
   "id": "keyboard-plates",
   "name": "Keyboard Plates",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "min_host_version": "0.68.0",
   "description": "Switch plates for custom mechanical keyboards from a simple layout text (MX-style or Choc-style, stabilizer cut-outs), macro pads with plate and case, and switch testers. For 3D printing, laser or CNC cutting.",
   "capabilities": [
@@ -59,6 +59,7 @@
             "switch": {
               "type": "string",
               "title": "Switch type",
+              "description": "Family of the key switches. It sets the size of the cut-outs and the distance between the keys.",
               "default": "mx",
               "oneOf": [
                 {
@@ -74,6 +75,7 @@
             "cutout_style": {
               "type": "string",
               "title": "Cut-out style",
+              "description": "Notched lets you open MX-style switches without taking them out. Use plain for Choc-style.",
               "default": "plain",
               "oneOf": [
                 {
@@ -98,6 +100,7 @@
             "stabilizers": {
               "type": "boolean",
               "title": "Stabilizer cut-outs for keys 2u and wider",
+              "description": "Adds the openings for plate-mounted stabilizers under wide keys. Not for Choc-style.",
               "default": true
             },
             "plate_thickness": {
@@ -114,6 +117,7 @@
             "margin": {
               "type": "number",
               "title": "Margin around the keys",
+              "description": "Width of the plate edge around the keys.",
               "default": 5,
               "minimum": 0,
               "maximum": 40,
@@ -122,6 +126,7 @@
             "corner_radius": {
               "type": "number",
               "title": "Corner radius",
+              "description": "Rounds the outer corners of the plate. 0 leaves them sharp.",
               "default": 2,
               "minimum": 0,
               "maximum": 30,
@@ -130,6 +135,7 @@
             "mount_holes": {
               "type": "string",
               "title": "Mounting holes",
+              "description": "Number and position of the screw holes in the plate.",
               "default": "4",
               "oneOf": [
                 {
@@ -154,6 +160,7 @@
             "mount_hole_diameter": {
               "type": "number",
               "title": "Mounting hole diameter",
+              "description": "Diameter of the screw holes. Choose a little more than the screw.",
               "default": 2.4,
               "minimum": 1,
               "maximum": 6,
@@ -170,6 +177,7 @@
             "mount_hole_inset": {
               "type": "number",
               "title": "Mounting hole inset from the edge",
+              "description": "Distance from the edge of the plate to the middle of the screw holes.",
               "default": 3,
               "minimum": 1,
               "maximum": 30,
@@ -200,6 +208,7 @@
             "grid": {
               "type": "string",
               "title": "Key grid",
+              "description": "Number of keys across and down.",
               "default": "4x4",
               "oneOf": [
                 {
@@ -228,6 +237,7 @@
             "switch": {
               "type": "string",
               "title": "Switch type",
+              "description": "Family of the key switches. It sets the size of the cut-outs and the distance between the keys.",
               "default": "mx",
               "oneOf": [
                 {
@@ -243,6 +253,7 @@
             "cutout_style": {
               "type": "string",
               "title": "Cut-out style",
+              "description": "Notched lets you open MX-style switches without taking them out. Use plain for Choc-style.",
               "default": "plain",
               "oneOf": [
                 {
@@ -267,6 +278,7 @@
             "usb": {
               "type": "string",
               "title": "USB-C opening in the back wall",
+              "description": "Position of the opening for the USB-C plug in the back wall.",
               "default": "center",
               "oneOf": [
                 {
@@ -291,6 +303,7 @@
             "screw": {
               "type": "string",
               "title": "Plate screws",
+              "description": "Size of the four screws that hold the plate on the case.",
               "default": "m2",
               "oneOf": [
                 {
@@ -315,6 +328,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the case walls.",
               "default": 2.4,
               "minimum": 1.2,
               "maximum": 6,
@@ -323,6 +337,7 @@
             "floor": {
               "type": "number",
               "title": "Floor thickness",
+              "description": "Thickness of the case bottom.",
               "default": 2,
               "minimum": 1.2,
               "maximum": 6,
@@ -331,6 +346,7 @@
             "margin": {
               "type": "number",
               "title": "Plate margin around the keys",
+              "description": "Width of the plate edge around the keys. It needs room for the screws.",
               "default": 5,
               "minimum": 4,
               "maximum": 20,
@@ -339,6 +355,7 @@
             "corner_radius": {
               "type": "number",
               "title": "Plate corner radius",
+              "description": "Rounds the outer corners of the plate. 0 leaves them sharp.",
               "default": 2,
               "minimum": 0,
               "maximum": 10,
@@ -347,6 +364,7 @@
             "arrangement": {
               "type": "string",
               "title": "Arrangement",
+              "description": "Side by side is ready for printing. Assembled shows how the parts fit together.",
               "default": "side-by-side",
               "oneOf": [
                 {
@@ -377,6 +395,7 @@
             "count": {
               "type": "integer",
               "title": "Number of switches",
+              "description": "Number of switches side by side in the tester.",
               "default": 4,
               "minimum": 1,
               "maximum": 8,
@@ -385,6 +404,7 @@
             "switch": {
               "type": "string",
               "title": "Switch type",
+              "description": "Family of the key switches. It sets the size of the cut-outs and the distance between the keys.",
               "default": "mx",
               "oneOf": [
                 {
@@ -400,6 +420,7 @@
             "cutout_style": {
               "type": "string",
               "title": "Cut-out style",
+              "description": "Notched lets you open MX-style switches without taking them out. Use plain for Choc-style.",
               "default": "plain",
               "oneOf": [
                 {
