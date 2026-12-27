@@ -164,29 +164,60 @@ pub fn stab_offset(width: f64) -> Option<f64> {
     }
 }
 
-/// One plate-mount stabilizer housing cut-out centred on `c` (the key's centre line height):
-/// 6.75 mm wide, from 7.75 mm below to 4.55 mm above the key centre, with a 3 mm wide,
-/// 1.2 mm deep notch at the front for the housing's foot.
-pub fn stab_cutout(c: [f64; 2], adjust: f64) -> Vec<[f64; 2]> {
-    let a = adjust / 2.0;
-    let hw = 3.375 + a;
-    let nw = 1.5 + a;
-    let top = 4.55 + a;
-    let bot = -7.75 - a;
-    let foot = bot - 1.2;
-    shift(
-        &[
-            [-hw, bot],
-            [-nw, bot],
-            [-nw, foot],
-            [nw, foot],
-            [nw, bot],
-            [hw, bot],
-            [hw, top],
-            [-hw, top],
-        ],
-        c,
-    )
+/// The cut-out of a stabilized MX-style key around its centre `c`: the switch's own cut-out, a slot
+/// around each housing `off` mm to either side, and the channel that joins them for the wire.
+///
+/// The sizes are those of "Metal Frame Cutout Dimensions" in Cherry's MX Series datasheet, page
+/// 10-4 (https://media.digikey.com/pdf/Data%20Sheets/Cherry%20PDFs/MX%20Series.pdf), in inches.
+pub fn stabilized_cutout(s: &Switch, off: f64, c: [f64; 2]) -> Vec<[f64; 2]> {
+    const INCH: f64 = 25.4;
+    let grow = s.adjust / 2.0;
+    let out = |inches: f64| inches * INCH + grow;
+    let half = out(0.262 / 2.0);
+    let (top, bottom) = (out(0.484 - 0.26), -out(0.26));
+    let (tab, tab_bottom) = (out(0.12 / 2.0), -out(0.53 - 0.484 + 0.26));
+    let (notch, notch_top, notch_bottom) = (out(0.165), out(0.11 - 0.02), -out(0.02));
+    let (wire_top, wire_bottom) = if off < 15.0 {
+        (out(0.484 - 0.26 - 0.032), -out(0.26 - 0.031))
+    } else {
+        // Drawn without a dimension: about a third of the slot's height, in the middle.
+        (2.3 + grow, -2.3 - grow)
+    };
+    let slot = [
+        [off - half, wire_bottom],
+        [off - half, bottom],
+        [off - tab, bottom],
+        [off - tab, tab_bottom],
+        [off + tab, tab_bottom],
+        [off + tab, bottom],
+        [off + half, bottom],
+        [off + half, notch_bottom],
+        [off + notch, notch_bottom],
+        [off + notch, notch_top],
+        [off + half, notch_top],
+        [off + half, top],
+        [off - half, top],
+        [off - half, wire_top],
+    ];
+    // The switch's right side from bottom to top, with the channel leaving it in the middle.
+    let right: Vec<[f64; 2]> = switch_cutout(s, [0.0, 0.0])
+        .into_iter()
+        .filter(|p| p[0] > 0.0)
+        .collect();
+    let edge_at = |y: f64| {
+        right
+            .windows(2)
+            .find(|w| w[0][0] == w[1][0] && w[0][1] <= y && y <= w[1][1])
+            .map_or(s.cutout_size() / 2.0, |w| w[0][0])
+    };
+    let mut side: Vec<[f64; 2]> = right.iter().copied().filter(|p| p[1] < wire_bottom).collect();
+    side.push([edge_at(wire_bottom), wire_bottom]);
+    side.extend(slot);
+    side.push([edge_at(wire_top), wire_top]);
+    side.extend(right.iter().copied().filter(|p| p[1] > wire_top));
+    let left: Vec<[f64; 2]> = side.iter().rev().map(|p| [-p[0], p[1]]).collect();
+    side.extend(left);
+    shift(&side, c)
 }
 
 #[cfg(test)]
@@ -268,27 +299,57 @@ mod tests {
         assert_eq!(stab_offset(f64::NAN), None);
     }
 
-    #[test]
-    fn stabilizer_cutout_shape() {
-        let p = stab_cutout([0.0, 0.0], 0.0);
-        let b = bbox(&p);
-        assert!((b[2] - b[0] - 6.75).abs() < 1e-9);
-        assert!((b[3] - 4.55).abs() < 1e-9);
-        assert!((b[1] + 8.95).abs() < 1e-9);
+    fn area(p: &[[f64; 2]]) -> f64 {
+        let next = p.iter().cycle().skip(1);
+        p.iter().zip(next).map(|(a, b)| a[0] * b[1] - b[0] * a[1]).sum::<f64>() / 2.0
     }
 
     #[test]
-    fn stabilizer_cutouts_stay_inside_their_key_and_clear_the_switch() {
-        let s = Switch {
-            family: Family::Mx,
-            notched: true,
-            adjust: 0.5,
-        };
+    fn stabilized_cutouts_have_the_datasheet_sizes() {
+        let plain = read_switch(&json!({})).unwrap();
+        let p = stabilized_cutout(&plain, 11.938, [0.0, 0.0]);
+        let b = bbox(&p);
+        assert!((b[2] - (11.938 + 0.165 * 25.4)).abs() < 1e-9 && (b[0] + b[2]).abs() < 1e-9);
+        // The slot reaches 0.224 inch above the key's centre and, with its tab, 0.306 inch below.
+        let slot: Vec<_> = p.iter().copied().filter(|q| q[0] > 8.0).collect();
+        let b = bbox(&slot);
+        assert!((b[3] - 0.224 * 25.4).abs() < 1e-9 && (b[1] + 0.306 * 25.4).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_stabilized_cutout_is_the_switch_the_slots_and_the_channel() {
+        for style in ["plain", "notched"] {
+            for (off, adjust) in [(11.938, 0.0), (11.938, 0.5), (50.0, 0.0), (50.0, -0.3)] {
+                let s = read_switch(&json!({"cutout_style": style, "cutout_adjust": adjust})).unwrap();
+                let grow = adjust / 2.0;
+                let mm = |inches: f64| inches * 25.4;
+                let slot = (mm(0.262) + adjust) * (mm(0.484) + adjust)
+                    + (mm(0.12) + adjust) * mm(0.046)
+                    + (mm(0.165) - mm(0.131)) * (mm(0.11) + adjust);
+                let (top, bottom) = if off < 15.0 {
+                    (mm(0.192) + grow, mm(0.229) + grow)
+                } else {
+                    (2.3 + grow, 2.3 + grow)
+                };
+                let h = s.cutout_size() / 2.0;
+                let mut channel = (top + bottom) * (off - mm(0.131) - grow - h);
+                if s.notched {
+                    // The part of the channel inside the switch's notches
+                    let inside = |to: f64| (to - (h - 4.1)).clamp(0.0, 3.1) * 0.8;
+                    channel -= inside(top) + inside(bottom);
+                }
+                let want = area(&switch_cutout(&s, [0.0, 0.0])) + 2.0 * (slot + channel);
+                let got = area(&stabilized_cutout(&s, off, [0.0, 0.0]));
+                assert!((got - want).abs() < 1e-6, "{style} {off} {adjust}: {got} vs {want}");
+            }
+        }
+    }
+
+    #[test]
+    fn stabilized_cutouts_stay_inside_their_key() {
+        let s = read_switch(&json!({"cutout_style": "notched", "cutout_adjust": 0.5})).unwrap();
         for w in [2.0, 2.25, 2.75, 3.0, 6.25, 7.0] {
-            let off = stab_offset(w).unwrap();
-            let b = bbox(&stab_cutout([off, 0.0], s.adjust));
-            let sw = bbox(&switch_cutout(&s, [0.0, 0.0]));
-            assert!(b[0] > sw[2] + 0.2, "{w}u");
+            let b = bbox(&stabilized_cutout(&s, stab_offset(w).unwrap(), [0.0, 0.0]));
             assert!(b[2] < w * 19.05 / 2.0, "{w}u");
             assert!(b[1] > -19.05 / 2.0 && b[3] < 19.05 / 2.0);
         }

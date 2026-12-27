@@ -4,7 +4,8 @@ use crate::common::{PlanError, Step, boolean, choice, field, number, object, rou
 use crate::layout::{self, Layout};
 use crate::plate::{Cut, Fields, Plate, mount_holes};
 use crate::switch::{
-    Family, Switch, read_switch, read_thickness, stab_cutout, stab_offset, switch_cutout,
+    Family, Switch, read_switch, read_thickness, stab_offset, stabilized_cutout,
+    switch_cutout,
 };
 
 pub const BODY: &str = "Switch plate";
@@ -70,11 +71,15 @@ pub fn request(params: &Value, origin_x: f64) -> Result<Request, PlanError> {
 
     let mut notes = Vec::new();
     let mut cuts = Vec::new();
-    let mut stab_cuts = Vec::new();
     let mut stabilizers = Vec::new();
     for (i, key) in layout.keys.iter().enumerate() {
         let c = at(layout.centre(key, pitch));
-        cuts.push(Cut::Poly(switch_cutout(&switch, c)));
+        let stabilized = want_stabs && family == Family::Mx;
+        let offset = stab_offset(key.width).filter(|_| stabilized);
+        cuts.push(Cut::Poly(match offset {
+            Some(off) => stabilized_cutout(&switch, off, c),
+            None => switch_cutout(&switch, c),
+        }));
         if !want_stabs || key.width < 2.0 {
             continue;
         }
@@ -86,10 +91,8 @@ pub fn request(params: &Value, origin_x: f64) -> Result<Request, PlanError> {
             ));
             continue;
         }
-        match stab_offset(key.width) {
+        match offset {
             Some(off) => {
-                stab_cuts.push(Cut::Poly(stab_cutout([c[0] - off, c[1]], switch.adjust)));
-                stab_cuts.push(Cut::Poly(stab_cutout([c[0] + off, c[1]], switch.adjust)));
                 stabilizers.push(Stabilizer {
                     key: i + 1,
                     row: key.row + 1,
@@ -105,7 +108,6 @@ pub fn request(params: &Value, origin_x: f64) -> Result<Request, PlanError> {
             )),
         }
     }
-    cuts.extend(stab_cuts);
     for h in mount_holes(count, inset, size) {
         cuts.push(Cut::Hole {
             centre: [corner[0] + h[0], corner[1] + h[1]],
@@ -206,10 +208,10 @@ mod tests {
             r.plate.size,
             [round(10.0 + 6.0 * 19.05), round(10.0 + 3.0 * 19.05)]
         );
-        // 15 switches + 4 stabilizer housings + 4 holes
-        assert_eq!(r.plate.cuts.len(), 23);
+        // 15 switches, two of them with their stabilizer, + 4 holes
+        assert_eq!(r.plate.cuts.len(), 19);
         let s = steps(&r);
-        assert_eq!(s.iter().filter(|x| x.command == "sketch.line").count(), 19);
+        assert_eq!(s.iter().filter(|x| x.command == "sketch.line").count(), 15);
         assert_eq!(
             s.iter()
                 .filter(|x| x.command == "sketch.circle.center")
@@ -239,7 +241,7 @@ mod tests {
     #[test]
     fn switch_centres_follow_the_pitch() {
         let r = request(
-            &json!({"layout": "1,2|0.5:1", "mount_holes": "none", "margin": 4}),
+            &json!({"layout": "1,2|0.5:1", "mount_holes": "none", "margin": 4, "stabilizers": false}),
             10.0,
         )
         .unwrap();
